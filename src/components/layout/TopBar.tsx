@@ -8,17 +8,10 @@ export function TopBar() {
 
   return (
     <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-outline-variant px-6 md:px-10 py-3 glass-panel">
-      <div className="flex items-center gap-8">
-        <div className="flex items-center gap-4 text-primary-container">
-          <div className="size-6">
-            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor" />
-            </svg>
-          </div>
-          <h2 className="text-on-surface text-lg font-bold leading-tight tracking-[-0.015em] font-headline-md">
-            NexusSaaS
-          </h2>
-        </div>
+      <div className="flex items-center gap-[24px]">
+        <span className="text-[48px] leading-[1.1] font-bold tracking-tighter text-primary-container drop-shadow-[0_0_8px_rgba(0,242,255,0.8)]">
+          NexusSaaS
+        </span>
         
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-9">

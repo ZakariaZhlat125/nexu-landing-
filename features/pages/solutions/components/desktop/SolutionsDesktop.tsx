@@ -7,7 +7,7 @@ import { CTASection } from '../CTASection';
 
 export function SolutionsDesktop() {
   return (
-    <main className="pt-32 pb-xl px-margin max-w-screen-2xl mx-auto">
+    <main className="relative z-10 pt-[120px]">
       <HeroSection />
       <BentoGridSolutions />
       <DashboardSection />

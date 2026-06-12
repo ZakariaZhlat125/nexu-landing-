@@ -2,34 +2,135 @@
 
 export function Footer() {
   return (
-    <footer className="glass-panel border-t border-outline-variant mt-auto">
-      <div className="max-w-7xl mx-auto px-10 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex items-center gap-4 text-white">
-          <div className="size-6 text-primary-container">
-            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor" />
-            </svg>
-          </div>
-          <h2 className="text-white text-lg font-bold leading-tight font-headline-md">NexusSaaS</h2>
-        </div>
-        <div className="flex items-center gap-8 text-on-surface-variant text-sm font-medium">
-          <a className="hover:text-primary-container transition-colors" href="#">Privacy</a>
-          <a className="hover:text-primary-container transition-colors" href="#">Terms</a>
-          <a className="hover:text-primary-container transition-colors" href="#">Status</a>
-          <a className="hover:text-primary-container transition-colors" href="#">Contact</a>
-        </div>
-        <div className="flex gap-4">
-          <a className="size-10 rounded-lg flex items-center justify-center border border-outline-variant hover:border-primary-container transition-all" href="#">
-            <span className="material-symbols-outlined text-on-surface text-xl">share</span>
-          </a>
-          <a className="size-10 rounded-lg flex items-center justify-center border border-outline-variant hover:border-primary-container transition-all" href="#">
-            <span className="material-symbols-outlined text-on-surface text-xl">terminal</span>
-          </a>
-        </div>
+    <footer 
+      className="w-full py-[80px] px-[32px] grid grid-cols-1 md:grid-cols-4 gap-[24px] border-t border-white/10"
+      style={{ backgroundColor: 'var(--surface-container-lowest)' }}
+    >
+      <div className="md:col-span-1">
+        <span 
+          className="text-[24px] leading-[1.3] font-semibold mb-[24px] block"
+          style={{ color: 'var(--secondary)' }}
+        >
+          NexusSaaS
+        </span>
+        <p 
+          className="text-[16px] leading-[1.5]"
+          style={{ color: 'var(--secondary-fixed-dim)' }}
+        >
+          Architecting the digital void with precision and power.
+        </p>
       </div>
-      <div className="max-w-7xl mx-auto px-10 pb-6 text-center">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-outline">
-          © 2024 NexusSaaS Neon Protocol. All systems nominal.
+      <div>
+        <h5 
+          className="text-[12px] leading-[1.0] font-medium tracking-[0.1em] uppercase mb-[24px]"
+          style={{ color: 'var(--primary-bright)' }}
+        >
+          Solutions
+        </h5>
+        <ul className="space-y-[12px]">
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Mesh Network
+            </a>
+          </li>
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Quantum API
+            </a>
+          </li>
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Edge Compute
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h5 
+          className="text-[12px] leading-[1.0] font-medium tracking-[0.1em] uppercase mb-[24px]"
+          style={{ color: 'var(--primary-bright)' }}
+        >
+          NexusSaaS Protocol
+        </h5>
+        <ul className="space-y-[12px]">
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Privacy
+            </a>
+          </li>
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Terms
+            </a>
+          </li>
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Security
+            </a>
+          </li>
+          <li>
+            <a 
+              className="hover:translate-x-1 inline-block transform transition-colors"
+              style={{ color: 'var(--on-surface-variant)' }}
+              href="#"
+            >
+              Careers
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h5 
+          className="text-[12px] leading-[1.0] font-medium tracking-[0.1em] uppercase mb-[24px]"
+          style={{ color: 'var(--primary-bright)' }}
+        >
+          Newsletter
+        </h5>
+        <div className="relative">
+          <input
+            className="w-full bg-white/5 border-b-2 outline-none px-[12px] py-[4px] text-sm transition-all"
+            style={{ 
+              borderColor: 'var(--outline-variant)',
+            }}
+            placeholder="Enter terminal ID..."
+            type="email"
+          />
+          <button 
+            className="absolute right-0 bottom-1"
+            style={{ color: 'var(--primary-container)' }}
+          >
+            <span className="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+        <p 
+          className="text-[10px] mt-[24px] uppercase tracking-tighter"
+          style={{ color: 'var(--outline)' }}
+        >
+          © 2024 NexusSaaS Protocol. All rights reserved.
         </p>
       </div>
     </footer>
