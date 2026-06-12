@@ -43,6 +43,7 @@ export function DashboardSection() {
 
   return (
     <section 
+      data-section="features"
       className="px-[32px] mb-[80px] py-[80px] relative overflow-hidden"
       style={{ backgroundColor: 'rgba(12, 15, 15, 0.5)' }}
     >

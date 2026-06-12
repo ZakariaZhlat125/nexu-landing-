@@ -5,6 +5,7 @@ import { NODE_STATUSES } from '../../constants/home.constants';
 export function GlobalNodesDesktop() {
   return (
     <section 
+      data-section="features"
       className="w-full py-20 relative overflow-hidden"
       style={{ backgroundColor: 'rgba(12, 15, 15, 0.5)' }}
     >

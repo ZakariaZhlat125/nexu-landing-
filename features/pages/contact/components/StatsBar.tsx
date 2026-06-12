@@ -1,28 +1,35 @@
 'use client';
 
 export function StatsBar() {
+  const stats = [
+    { label: 'LATENCY', value: '0.04ms', color: 'primary' },
+    { label: 'UPTIME', value: '99.999%', color: 'secondary' },
+    { label: 'NODES_ONLINE', value: '14,204', color: 'primary' },
+    { label: 'SECURITY_LVL', value: 'OVERDRIVE', color: 'secondary' },
+  ];
+
   return (
-    <section className="px-8 md:px-32 pb-16 max-w-screen-2xl mx-auto">
-      <div className="glass-card p-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div className="text-center">
-            <div className="font-display-lg text-[48px] text-primary-container mb-2">12</div>
-            <div className="font-label-caps text-label-caps text-on-surface-variant">GLOBAL NODES</div>
-          </div>
-          <div className="text-center">
-            <div className="font-display-lg text-[48px] text-secondary mb-2">99.9%</div>
-            <div className="font-label-caps text-label-caps text-on-surface-variant">UPTIME</div>
-          </div>
-          <div className="text-center">
-            <div className="font-display-lg text-[48px] text-primary-container mb-2">24/7</div>
-            <div className="font-label-caps text-label-caps text-on-surface-variant">SUPPORT</div>
-          </div>
-          <div className="text-center">
-            <div className="font-display-lg text-[48px] text-secondary mb-2">&lt;1ms</div>
-            <div className="font-label-caps text-label-caps text-on-surface-variant">RESPONSE</div>
-          </div>
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-[24px] mt-[8px]">
+      {stats.map((stat, idx) => (
+        <div 
+          key={idx}
+          className="border-l-2 pl-[12px]"
+          style={{ borderColor: stat.color === 'primary' ? 'var(--primary-container)' : 'var(--secondary)' }}
+        >
+          <span 
+            className="text-[12px] leading-[1.0] tracking-[0.1em] font-medium uppercase block"
+            style={{ color: 'var(--on-surface-variant)', fontFamily: "'Space Mono', monospace" }}
+          >
+            {stat.label}
+          </span>
+          <span 
+            className="text-[24px] leading-[1.1] tracking-[-0.02em] font-bold"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          >
+            {stat.value}
+          </span>
         </div>
-      </div>
-    </section>
+      ))}
+    </div>
   );
 }

@@ -7,7 +7,7 @@ import { JoinGridCTA } from '../JoinGridCTA';
 
 export function TeamDesktop() {
   return (
-    <main className="pt-32 pb-xl px-margin max-w-screen-2xl mx-auto">
+    <main className="pt-[80px] min-h-screen grid-bg">
       <HeroSection />
       <OperativesGrid />
       <BentoStatsSection />

@@ -4,7 +4,7 @@ import { CAPABILITY_CARDS } from '../../constants/home.constants';
 
 export function CapabilitiesMobile() {
   return (
-    <section className="mb-xl px-gutter">
+    <section data-section="features" className="mb-xl px-gutter">
       <div className="flex flex-col items-center mb-lg text-center">
         <h2 className="font-display text-headline-md text-on-surface mb-2">Core Capabilities</h2>
         <p className="font-sans text-body-md text-on-surface-variant max-w-2xl">

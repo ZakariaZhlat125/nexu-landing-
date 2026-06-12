@@ -2,7 +2,7 @@
 
 export function CTASection() {
   return (
-    <section className="px-[32px] mb-[80px] max-w-5xl mx-auto">
+    <section data-section="cta" className="px-[32px] mb-[80px] max-w-5xl mx-auto">
       <div className="glass-panel p-[80px] rounded-2xl text-center relative overflow-hidden">
         <div 
           className="absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl"

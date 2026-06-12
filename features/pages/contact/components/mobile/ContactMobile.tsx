@@ -9,16 +9,16 @@ export function ContactMobile() {
     <main className="flex-1 w-full relative min-h-screen pt-[80px]">
       {/* Decorative atmospheric glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-96 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-      
+
       <div className="max-w-7xl mx-auto px-gutter py-xl relative z-10">
-        <header className="mb-lg">
+        <header data-section="hero" className="mb-lg">
           <h1 className="font-display text-display-lg-mobile text-on-surface mb-sm">Initialize Contact</h1>
           <p className="font-sans text-body-lg text-on-surface-variant max-w-2xl">
             Establish a direct connection with our core network. Submit your protocol parameters below or utilize terminal access for immediate routing.
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-lg">
+        <div data-section="contact-form" className="grid grid-cols-1 gap-lg">
           {/* Contact Form Area */}
           <div className="glass-panel rounded-xl p-md shadow-neon">
             <ContactForm />

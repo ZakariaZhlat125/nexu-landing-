@@ -1,66 +1,147 @@
 'use client';
 
+import { 
+  CheckCircleOutlined, 
+  ClockCircleOutlined, 
+  FieldTimeOutlined 
+} from '@ant-design/icons';
 import { VISION_TIMELINE } from '../../constants/about.constants';
 
 export function VisionTimelineDesktop() {
-  const getStatusIcon = (status: 'deployed' | 'processing' | 'staged') => {
+  const getStatusInfo = (status: 'deployed' | 'processing' | 'staged') => {
     switch (status) {
       case 'deployed':
-        return { icon: 'check_circle', fill: true, text: 'DEPLOYED', color: 'text-primary' };
+        return { 
+          Icon: CheckCircleOutlined, 
+          text: 'DEPLOYED', 
+          color: 'var(--primary-container)',
+          animate: false 
+        };
       case 'processing':
-        return { icon: 'pending', fill: false, text: 'PROCESSING', color: 'text-secondary', animate: true };
+        return { 
+          Icon: ClockCircleOutlined, 
+          text: 'PROCESSING', 
+          color: 'var(--secondary)',
+          animate: true 
+        };
       case 'staged':
-        return { icon: 'lock_clock', fill: false, text: 'STAGED_FOR_2026', color: 'text-on-surface-variant' };
+        return { 
+          Icon: FieldTimeOutlined, 
+          text: 'STAGED_FOR_2026', 
+          color: 'var(--on-surface-variant)',
+          animate: false 
+        };
     }
   };
 
-  const getColorClasses = (color: 'primary' | 'secondary' | 'tertiary') => {
+  const getCardStyles = (color: 'primary' | 'secondary' | 'tertiary') => {
     switch (color) {
       case 'primary':
-        return 'hover:border-primary/50';
+        return { borderColor: undefined, opacity: 1, hoverBorder: 'rgba(0, 242, 255, 0.5)' };
       case 'secondary':
-        return 'border-secondary/20 hover:border-secondary/50';
+        return { borderColor: 'rgba(236, 177, 255, 0.2)', opacity: 1, hoverBorder: 'rgba(236, 177, 255, 0.5)' };
       case 'tertiary':
-        return 'opacity-60 hover:opacity-100';
+        return { borderColor: undefined, opacity: 0.6, hoverBorder: undefined };
+    }
+  };
+
+  const getPhaseColor = (color: 'primary' | 'secondary' | 'tertiary') => {
+    switch (color) {
+      case 'primary':
+        return 'var(--primary-container)';
+      case 'secondary':
+        return 'var(--secondary)';
+      case 'tertiary':
+        return 'var(--on-surface-variant)';
     }
   };
 
   return (
-    <section className="px-margin py-xl max-w-screen-2xl mx-auto">
-      <div className="mb-lg">
-        <h2 className="font-display text-display-lg mb-base">Vision Timeline</h2>
-        <div className="h-1 w-24 bg-primary shadow-neon" />
+    <section data-section="cards" className="px-[32px] py-[80px] max-w-screen-2xl mx-auto">
+      <div className="mb-[48px]">
+        <h2 
+          className="text-[48px] leading-[1.1] tracking-[-0.02em] font-bold mb-[8px]"
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+        >
+          Vision Timeline
+        </h2>
+        <div 
+          className="h-1 w-24"
+          style={{ backgroundColor: 'var(--primary-container)', boxShadow: '0 0 10px #00f2ff' }}
+        />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
         {VISION_TIMELINE.map((item) => {
-          const statusInfo = getStatusIcon(item.status);
-          const colorClasses = getColorClasses(item.color);
+          const statusInfo = getStatusInfo(item.status);
+          const cardStyles = getCardStyles(item.color);
+          const Icon = statusInfo.Icon;
 
           return (
             <div key={item.year} className="relative group">
-              <div className="absolute -top-6 -left-4 font-display text-[64px] text-primary/10 font-bold group-hover:text-primary/20 transition-colors">
+              <div 
+                className="absolute -top-6 -left-4 text-[64px] font-bold transition-colors"
+                style={{ 
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  color: 'rgba(0, 242, 255, 0.1)'
+                }}
+              >
                 {item.year}
               </div>
-              <div className={`glass-panel p-lg rounded-xl h-full flex flex-col transition-colors duration-500 ${colorClasses}`}>
-                <span className={`font-mono text-label-caps mb-md ${
-                  item.color === 'primary' ? 'text-primary' :
-                  item.color === 'secondary' ? 'text-secondary' : 'text-on-surface-variant'
-                }`}>
+              <div 
+                className="glass-panel p-[48px] rounded-xl h-full flex flex-col transition-all duration-500"
+                style={{ 
+                  borderColor: cardStyles.borderColor,
+                  opacity: cardStyles.opacity
+                }}
+                onMouseEnter={(e) => {
+                  if (cardStyles.hoverBorder) {
+                    e.currentTarget.style.borderColor = cardStyles.hoverBorder;
+                  }
+                  if (cardStyles.opacity < 1) {
+                    e.currentTarget.style.opacity = '1';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (cardStyles.borderColor) {
+                    e.currentTarget.style.borderColor = cardStyles.borderColor;
+                  } else {
+                    e.currentTarget.style.borderColor = '';
+                  }
+                  if (cardStyles.opacity < 1) {
+                    e.currentTarget.style.opacity = String(cardStyles.opacity);
+                  }
+                }}
+              >
+                <span 
+                  className="text-[12px] leading-[1.0] tracking-[0.1em] font-medium uppercase mb-[24px]"
+                  style={{ color: getPhaseColor(item.color), fontFamily: "'Space Mono', monospace" }}
+                >
                   {item.phase}
                 </span>
-                <h4 className="font-display text-headline-md mb-md">{item.title}</h4>
-                <p className="font-sans text-body-md text-on-surface-variant flex-grow">
+                <h4 
+                  className="text-[24px] leading-[1.3] font-semibold mb-[24px]"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {item.title}
+                </h4>
+                <p 
+                  className="text-[16px] leading-[1.5] flex-grow"
+                  style={{ color: 'var(--on-surface-variant)' }}
+                >
                   {item.description}
                 </p>
-                <div className="mt-md flex items-center gap-xs">
-                  <span
-                    className={`material-symbols-outlined ${statusInfo.color} ${statusInfo.animate ? 'animate-pulse' : ''}`}
-                    style={{ fontVariationSettings: statusInfo.fill ? "'FILL' 1" : "'FILL' 0" }}
+                <div className="mt-[24px] flex items-center gap-[4px]">
+                  <Icon 
+                    className={statusInfo.animate ? 'animate-pulse' : ''}
+                    style={{ color: statusInfo.color, fontSize: '18px' }} 
+                  />
+                  <span 
+                    className="text-[13px] leading-[1.4]"
+                    style={{ color: statusInfo.color, fontFamily: "'Space Mono', monospace" }}
                   >
-                    {statusInfo.icon}
+                    {statusInfo.text}
                   </span>
-                  <span className={`font-mono text-code-sm ${statusInfo.color}`}>{statusInfo.text}</span>
                 </div>
               </div>
             </div>

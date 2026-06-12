@@ -2,7 +2,7 @@
 
 export function HeroSection() {
   return (
-    <section className="px-[32px] mb-[80px] max-w-7xl mx-auto">
+    <section data-section="hero" className="px-[32px] mb-[80px] max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-[24px] items-center">
         <div className="md:col-span-6">
           <span 

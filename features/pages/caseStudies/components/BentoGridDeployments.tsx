@@ -1,72 +1,108 @@
 'use client';
 
+import { ArrowRightOutlined } from '@ant-design/icons';
+
 export function BentoGridDeployments() {
+  const deployments = [
+    {
+      tag: 'DEPLOYMENT_ALPHA',
+      tagColor: 'secondary',
+      title: 'Obsidian Mesh',
+      description: 'Implementation of decentralized ledger nodes across 40 edge locations in Tokyo. Seamless synchronization with Neon Core.',
+      metricLabel: 'Load Index',
+      metricValue: '12.4% Average',
+      hasBorder: false,
+    },
+    {
+      tag: 'SYSTEM_CRITICAL',
+      tagColor: 'primary',
+      title: 'Void Sync',
+      description: 'Cloud virtualization for deep-sea mining operations. Harsh environment data recovery protocol execution.',
+      metricLabel: 'Data Integrity',
+      metricValue: '99.9999% Verified',
+      hasBorder: true,
+    },
+    {
+      tag: 'BETA_PROTOCOL',
+      tagColor: 'tertiary',
+      title: 'Prism Gate',
+      description: 'Real-time visual rendering pipeline for global simulation engines. Overcoming cross-continental bandwidth caps.',
+      metricLabel: 'Render Thru',
+      metricValue: '144 FPS Global',
+      hasBorder: false,
+    },
+  ];
+
+  const getTagStyles = (color: string) => {
+    switch (color) {
+      case 'secondary':
+        return { bg: 'rgba(236, 177, 255, 0.1)', text: 'var(--secondary)' };
+      case 'primary':
+        return { bg: 'rgba(0, 242, 255, 0.1)', text: 'var(--primary-container)' };
+      default:
+        return { bg: 'rgba(255, 255, 255, 0.05)', text: 'var(--tertiary-fixed-dim)' };
+    }
+  };
+
   return (
-    <>
-      <h3 className="font-display-lg text-headline-md mb-lg uppercase tracking-widest border-l-4 border-primary-container pl-md">
+    <div data-section="grid">
+      <h3 
+        className="text-[24px] leading-[1.3] font-semibold mb-[48px] uppercase tracking-widest border-l-4 pl-[24px]"
+        style={{ borderColor: 'var(--primary-container)', fontFamily: "'Space Grotesk', sans-serif" }}
+      >
         Regional Deployments
       </h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <div className="glass-panel rounded-xl p-md hover:translate-y-[-8px] transition-all duration-300">
-          <div className="mb-md">
-            <span className="font-label-caps text-[10px] text-secondary tracking-widest bg-secondary/10 px-xs py-1">
-              DEPLOYMENT_ALPHA
-            </span>
-          </div>
-          <h4 className="font-headline-md text-headline-md mb-base">
-            Obsidian Mesh
-          </h4>
-          <p className="font-body-md text-body-md text-on-surface-variant mb-md h-24 overflow-hidden">
-            Implementation of decentralized ledger nodes across 40 edge
-            locations in Tokyo. Seamless synchronization with Neon Core.
-          </p>
-          <div className="flex justify-between items-end">
-            <div className="font-code-sm text-code-sm">
-              <div className="text-on-surface-variant">Load Index</div>
-              <div className="text-primary-container">12.4% Average</div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
+        {deployments.map((deployment) => {
+          const tagStyles = getTagStyles(deployment.tagColor);
+          return (
+            <div 
+              key={deployment.title}
+              className={`glass-panel rounded-xl p-[24px] hover:translate-y-[-8px] transition-all duration-300 ${deployment.hasBorder ? 'border-l-4' : ''}`}
+              style={{ borderLeftColor: deployment.hasBorder ? 'var(--primary-container)' : undefined }}
+              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 0 30px rgba(0, 242, 255, 0.15)'}
+              onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
+            >
+              <div className="mb-[24px]">
+                <span 
+                  className="text-[10px] leading-[1.0] tracking-widest font-medium uppercase px-[4px] py-1"
+                  style={{ 
+                    backgroundColor: tagStyles.bg, 
+                    color: tagStyles.text,
+                    fontFamily: "'Space Mono', monospace"
+                  }}
+                >
+                  {deployment.tag}
+                </span>
+              </div>
+              <h4 
+                className="text-[24px] leading-[1.3] font-semibold mb-[8px]"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                {deployment.title}
+              </h4>
+              <p 
+                className="text-[16px] leading-[1.5] mb-[24px] h-24 overflow-hidden"
+                style={{ color: 'var(--on-surface-variant)' }}
+              >
+                {deployment.description}
+              </p>
+              <div className="flex justify-between items-end">
+                <div 
+                  className="text-[13px] leading-[1.4]"
+                  style={{ fontFamily: "'Space Mono', monospace" }}
+                >
+                  <div style={{ color: 'var(--on-surface-variant)' }}>{deployment.metricLabel}</div>
+                  <div style={{ color: 'var(--primary-container)' }}>{deployment.metricValue}</div>
+                </div>
+                <ArrowRightOutlined 
+                  style={{ color: 'var(--primary-container)', fontSize: '18px', transform: 'rotate(-45deg)' }} 
+                />
+              </div>
             </div>
-            <span className="material-symbols-outlined text-primary-container">arrow_outward</span>
-          </div>
-        </div>
-        <div className="glass-panel rounded-xl p-md hover:translate-y-[-8px] transition-all duration-300 border-l-4 border-primary-container">
-          <div className="mb-md">
-            <span className="font-label-caps text-[10px] text-primary-container tracking-widest bg-primary-container/10 px-xs py-1">
-              SYSTEM_CRITICAL
-            </span>
-          </div>
-          <h4 className="font-headline-md text-headline-md mb-base">Void Sync</h4>
-          <p className="font-body-md text-body-md text-on-surface-variant mb-md h-24 overflow-hidden">
-            Cloud virtualization for deep-sea mining operations. Harsh
-            environment data recovery protocol execution.
-          </p>
-          <div className="flex justify-between items-end">
-            <div className="font-code-sm text-code-sm">
-              <div className="text-on-surface-variant">Data Integrity</div>
-              <div className="text-primary-container">99.9999% Verified</div>
-            </div>
-            <span className="material-symbols-outlined text-primary-container">arrow_outward</span>
-          </div>
-        </div>
-        <div className="glass-panel rounded-xl p-md hover:translate-y-[-8px] transition-all duration-300">
-          <div className="mb-md">
-            <span className="font-label-caps text-[10px] text-tertiary-fixed-dim tracking-widest bg-white/5 px-xs py-1">
-              BETA_PROTOCOL
-            </span>
-          </div>
-          <h4 className="font-headline-md text-headline-md mb-base">Prism Gate</h4>
-          <p className="font-body-md text-body-md text-on-surface-variant mb-md h-24 overflow-hidden">
-            Real-time visual rendering pipeline for global simulation engines.
-            Overcoming cross-continental bandwidth caps.
-          </p>
-          <div className="flex justify-between items-end">
-            <div className="font-code-sm text-code-sm">
-              <div className="text-on-surface-variant">Render Thru</div>
-              <div className="text-primary-container">144 FPS Global</div>
-            </div>
-            <span className="material-symbols-outlined text-primary-container">arrow_outward</span>
-          </div>
-        </div>
+          );
+        })}
       </div>
-    </>
+    </div>
   );
 }

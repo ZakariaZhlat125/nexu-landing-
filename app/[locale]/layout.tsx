@@ -1,5 +1,6 @@
 "use client";
 import { AppShell } from '@/components/layout/AppShell';
+import { PageTransition } from '@/components/effects/PageTransition';
 import { useParams, usePathname } from 'next/navigation';
 
 export default function Layout({
@@ -20,7 +21,7 @@ export default function Layout({
 
   return (
     <AppShell showSidebar={false} showTopBar={true}>
-      {children}
+      <PageTransition>{children}</PageTransition>
     </AppShell>
   );
 }

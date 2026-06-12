@@ -5,7 +5,7 @@ import { HERO_STATS, TERMINAL_LINES } from '../../constants/home.constants';
 
 export function HeroDesktop() {
   return (
-    <section className="max-w-[1280px] w-full px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <section data-section="hero" className="max-w-[1280px] w-full px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
           <div 

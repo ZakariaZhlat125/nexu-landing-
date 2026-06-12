@@ -49,7 +49,7 @@ export function CapabilitiesDesktop() {
   };
 
   return (
-    <section className="max-w-[1280px] w-full px-6 py-20">
+    <section data-section="features" className="max-w-[1280px] w-full px-6 py-20">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div className="max-w-2xl">
           <h2 
@@ -75,7 +75,7 @@ export function CapabilitiesDesktop() {
         </a>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div data-animate="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {CAPABILITY_CARDS.map((card) => {
           const colors = getColorStyles(card.color);
           const IconComponent = iconMap[card.icon] || HddOutlined;

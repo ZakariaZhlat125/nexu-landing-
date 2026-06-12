@@ -2,17 +2,31 @@
 
 export function HeroSection() {
   return (
-    <section className="px-8 md:px-32 pt-32 pb-16 max-w-screen-2xl mx-auto">
-      <div className="flex items-center gap-2 mb-8">
-        <span className="w-2 h-2 bg-primary-container shadow-[0_0_8px_#00f2ff] animate-pulse"></span>
-        <span className="font-label-caps text-label-caps text-primary-container tracking-widest">NEON PROTOCOL ACTIVATED</span>
+    <header data-section="hero" className="mb-[80px] max-w-4xl">
+      <div className="flex items-center gap-[4px] mb-[8px]">
+        <span 
+          className="w-2 h-2 animate-pulse"
+          style={{ backgroundColor: 'var(--primary-container)', boxShadow: '0 0 8px #00f2ff' }}
+        />
+        <span 
+          className="text-[12px] leading-[1.0] tracking-widest font-medium uppercase"
+          style={{ color: 'var(--primary-container)', fontFamily: "'Space Mono', monospace" }}
+        >
+          NEON PROTOCOL ACTIVATED
+        </span>
       </div>
-      <h1 className="font-display-lg text-display-lg md:text-[64px] mb-6 leading-none">
-        Next-Gen <span className="text-primary-container">Quantum Services</span> for the Neural Era
+      <h1 
+        className="text-[48px] md:text-[64px] leading-none mb-[24px] font-bold tracking-[-0.02em]"
+        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+      >
+        Next-Gen <span style={{ color: 'var(--primary-container)' }}>Quantum Services</span> for the Neural Era
       </h1>
-      <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+      <p 
+        className="text-[18px] leading-[1.6] max-w-2xl"
+        style={{ color: 'var(--on-surface-variant)' }}
+      >
         NexusSaaS provides the foundational infrastructure for decentralized intelligence. Deploy edge computing nodes, secure your neural assets, and orchestrate global operations with sub-millisecond latency.
       </p>
-    </section>
+    </header>
   );
 }

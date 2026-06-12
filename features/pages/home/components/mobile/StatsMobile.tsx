@@ -4,7 +4,7 @@ import { MOBILE_STATS } from '../../constants/home.constants';
 
 export function StatsMobile() {
   return (
-    <section className="grid grid-cols-2 gap-md mb-xl px-gutter">
+    <section data-section="stats" className="grid grid-cols-2 gap-md mb-xl px-gutter">
       {MOBILE_STATS.map((stat) => (
         <div
           key={stat.label}

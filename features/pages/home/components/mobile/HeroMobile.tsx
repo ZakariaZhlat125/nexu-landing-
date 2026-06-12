@@ -2,7 +2,7 @@
 
 export function HeroMobile() {
   return (
-    <section className="min-h-[618px] flex flex-col items-center justify-between gap-lg mb-xl px-gutter">
+    <section data-section="hero" className="min-h-[618px] flex flex-col items-center justify-between gap-lg mb-xl px-gutter">
       <div className="w-full flex flex-col gap-md z-10">
         <div className="inline-flex items-center gap-2 bg-primary/15 text-primary px-3 py-1 rounded-full w-fit border border-primary/30">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />

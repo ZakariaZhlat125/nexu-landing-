@@ -9,7 +9,7 @@ import {
 
 export function BentoGridSolutions() {
   return (
-    <section className="px-[32px] mb-[80px] max-w-7xl mx-auto">
+    <section data-section="grid" className="px-[32px] mb-[80px] max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-[24px] h-auto md:h-[600px]">
         {/* Global Mesh Network Card */}
         <div className="md:col-span-2 md:row-span-2 glass-panel p-[48px] flex flex-col justify-between card-glow transition-all">

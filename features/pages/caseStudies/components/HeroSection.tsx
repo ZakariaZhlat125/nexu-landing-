@@ -2,19 +2,34 @@
 
 export function HeroSection() {
   return (
-    <header className="mb-xl text-center md:text-left">
-      <div className="inline-block px-sm py-xs border border-primary-container/30 bg-primary-container/10 mb-md">
-        <span className="font-label-caps text-label-caps text-primary-container tracking-widest flex items-center gap-base">
-          <span className="w-2 h-2 bg-primary-container animate-pulse"></span>
+    <header data-section="hero" className="mb-[80px] text-center md:text-left">
+      <div 
+        className="inline-block px-[12px] py-[4px] border mb-[24px]"
+        style={{ borderColor: 'rgba(0, 242, 255, 0.3)', backgroundColor: 'rgba(0, 242, 255, 0.1)' }}
+      >
+        <span 
+          className="text-[12px] leading-[1.0] tracking-widest font-medium uppercase flex items-center gap-[8px]"
+          style={{ color: 'var(--primary-container)', fontFamily: "'Space Mono', monospace" }}
+        >
+          <span 
+            className="w-2 h-2 animate-pulse"
+            style={{ backgroundColor: 'var(--primary-container)' }}
+          />
           NEON PROTOCOL ACTIVATED
         </span>
       </div>
-      <h1 className="font-display-lg text-display-lg mb-md max-w-4xl uppercase">
-        Operational
-        <span className="text-primary-container">Declassified</span> Deployment
+      <h1 
+        className="text-[48px] leading-[1.1] tracking-[-0.02em] font-bold mb-[24px] max-w-4xl uppercase"
+        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+      >
+        Operational{' '}
+        <span style={{ color: 'var(--primary-container)' }}>Declassified</span> Deployment
         Reports
       </h1>
-      <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+      <p 
+        className="text-[16px] leading-[1.5] max-w-2xl"
+        style={{ color: 'var(--on-surface-variant)' }}
+      >
         NexusSaaS architecture in the field. Real-time data integrity audits
         and efficiency benchmarks from the Neon Protocol grid.
       </p>
